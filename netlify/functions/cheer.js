@@ -1,5 +1,7 @@
 // 작품별 응원 수를 Supabase에 저장/조회하는 Netlify Function
 // 필요한 환경 변수: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (Netlify 사이트 설정에서 입력)
+// 선택: RATE_LIMIT_SALT (없으면 서비스 키를 IP 해시용 비밀값으로 씀)
+const { ipHash, allow } = require("../lib/ratelimit");
 const WORKS = ["snake", "profile", "next"];
 
 const json = (status, body) => ({
@@ -32,6 +34,12 @@ exports.handler = async (event) => {
       let work;
       try { work = JSON.parse(event.body || "{}").work; } catch { /* 아래에서 처리 */ }
       if (!WORKS.includes(work)) return json(400, { error: "알 수 없는 작품입니다." });
+      // 같은 곳(IP)에서는 작품마다 하루 1번만 응원이 올라간다
+      const ok = await allow({
+        url, headers, key: `cheer:${work}:${ipHash(event, process.env.RATE_LIMIT_SALT || key)}`,
+        windowSeconds: 24 * 60 * 60, max: 1,
+      });
+      if (!ok) return json(429, { error: "이미 응원했어요. 하루에 한 번만 응원할 수 있어요." });
       const r = await fetch(`${url}/rest/v1/rpc/increment_cheer`, {
         method: "POST", headers, body: JSON.stringify({ p_work_id: work }),
       });
@@ -41,6 +49,7 @@ exports.handler = async (event) => {
 
     return json(405, { error: "허용되지 않는 요청입니다." });
   } catch (e) {
+    console.error("cheer error", e);
     return json(500, { error: "서버 오류" });
   }
 };

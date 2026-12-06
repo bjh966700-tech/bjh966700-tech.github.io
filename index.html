@@ -4,11 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>변재엽의 작업 노트</title>
+<script>
+  // 응원·방명록·로그인은 Netlify 주소에서만 동작하므로, GitHub Pages 주소로 들어오면 Netlify 주소로 옮긴다
+  if (/\.github\.io$/.test(location.hostname)) location.replace("https://bjh-worknote.netlify.app" + location.pathname + location.search + location.hash);
+</script>
+<link rel="canonical" href="https://bjh-worknote.netlify.app/">
 <meta name="description" content="변재엽이 요즘 만드는 것들을 모아 둔 작업 노트입니다.">
 <meta property="og:title" content="변재엽의 작업 노트">
 <meta property="og:description" content="변재엽이 요즘 만드는 것들을 모아 둔 작업 노트입니다.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://bjh966700-tech.github.io/">
+<meta property="og:url" content="https://bjh-worknote.netlify.app/">
+<meta property="og:image" content="https://bjh-worknote.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d3f8f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏀%3C/text%3E%3C/svg%3E">
 <meta property="og:locale" content="ko_KR">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,9 +101,9 @@
   .status{display:flex;align-items:center;gap:8px;margin:4px 0 12px;font-size:14px;color:var(--muted)}
   .learned{padding:10px 14px;background:#fff;border-radius:6px;font-size:15px}
   .learned b{color:var(--court)}
-  .plan{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
-  .plan li{padding:12px 14px;background:#fff;border-radius:8px;border-left:4px solid var(--ball);font-size:15px}
-  .plan li b{display:block;margin-bottom:2px;color:var(--ink)}
+  .plan-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
+  .plan-list li{padding:12px 14px;background:#fff;border-radius:8px;border-left:4px solid var(--ball);font-size:15px}
+  .plan-list li b{display:block;margin-bottom:2px;color:var(--ink)}
   /* 주요 기능 버튼: 모두 같은 큰 크기 (높이 48px) */
   .links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px}
   .act{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;
@@ -105,22 +116,12 @@
   .back{font-size:14px;color:var(--muted)}
   code{font-size:.92em;background:#e8edf7;padding:1px 6px;border-radius:4px}
 
-  /* "계획" 카드: 임시 스타일 */
-  .work.is-plan{opacity:.7}
-  .work.is-plan h3::after{
-    content:"Coming soon";
-    display:inline-block;margin-left:10px;padding:2px 10px;
-    font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.02em;
-    color:var(--muted);background:#e8edf7;border-radius:999px;vertical-align:middle
-  }
-
-
   /* 응원 버튼 */
   .cheer{display:flex;flex-direction:row-reverse;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0 6px}
-  .cheer button{font:inherit;font-size:16px;font-weight:700;cursor:pointer;min-height:48px;padding:0 24px;border-radius:999px;
+  .cheer > button{font:inherit;font-size:16px;font-weight:700;cursor:pointer;min-height:48px;padding:0 24px;border-radius:999px;
     border:2px solid var(--ball);background:#fff;color:var(--ball);transition:background .15s,color .15s}
-  .cheer button:hover:not(:disabled){background:var(--ball);color:#fff}
-  .cheer button:disabled{cursor:default;opacity:.65}
+  .cheer > button:hover:not(:disabled){background:var(--ball);color:#fff}
+  .cheer > button:disabled{cursor:default;opacity:.65}
   .cheer .count{color:var(--muted);font-size:15px}
   .cheer .count b{color:var(--ink);font-size:18px}
   .cheer .msg{font-size:13px;color:var(--muted)}
@@ -131,6 +132,8 @@
   .gb-form label{font-size:14px;color:var(--muted);font-weight:500}
   .gb-form input,.gb-form textarea{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)}
   .gb-form input:focus,.gb-form textarea:focus{outline:none;border-color:var(--court)}
+  .gb-form input:focus-visible,.gb-form textarea:focus-visible{outline:3px solid var(--court);outline-offset:1px}
+  .gb-link:focus-visible,.gb-del:focus-visible,.gb-login:focus-visible,.gb-form button:focus-visible,.cheer > button:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
   .gb-form textarea{min-height:84px;resize:vertical}
   .gb-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .gb-form button[type=submit]{font:inherit;font-size:16px;font-weight:700;cursor:pointer;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:var(--ball);color:#fff}
@@ -142,7 +145,13 @@
   .gb-list{list-style:none;margin:0;padding:0}
   .gb-list li{padding:14px 0;border-top:1px solid var(--rule)}
   .gb-list li:last-child{border-bottom:1px solid var(--rule)}
-  .gb-head{display:flex;gap:10px;align-items:baseline;margin-bottom:2px}
+  .gb-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:2px}
+  .gb-head .gb-del{align-self:center}
+  .gb-more{display:block;margin:16px auto 0;font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 22px;cursor:pointer;
+    border:2px solid var(--court);border-radius:999px;background:#fff;color:var(--court)}
+  .gb-more:hover:not(:disabled){background:var(--court);color:#fff}
+  .gb-more:disabled{opacity:.6;cursor:default}
+  .gb-more[hidden]{display:none}
   .gb-name{font-weight:700}
   .gb-date{font-size:13px;color:var(--muted)}
   .gb-text{margin:0;white-space:pre-wrap}
@@ -160,7 +169,7 @@
   .gb-login{font:inherit;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:#24292f;color:#fff}
   .gb-login svg{width:18px;height:18px;fill:currentColor}
   .gb-head .gb-avatar{width:22px;height:22px;align-self:center}
-  .gb-del{margin-left:auto;font:inherit;font-size:13px;color:#b42318;background:none;border:1px solid #f1c4bf;border-radius:999px;padding:1px 10px;cursor:pointer}
+  .gb-del{margin-left:auto;font:inherit;font-size:13px;color:#b42318;background:none;border:1px solid #f1c4bf;border-radius:999px;min-height:36px;padding:0 14px;cursor:pointer}
   .gb-del:hover{background:#fdecea}
 
   footer{max-width:680px;margin:0 auto;padding:24px 24px 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--rule)}
@@ -232,7 +241,7 @@
       <p class="learned"><b>배운 점</b> 설치 없이 링크 하나로 공유하려면 GitHub Pages처럼 공개된 주소에 올려야 한다는 것.</p>
       <p class="links"><a class="act" href="https://bjh966700-tech.github.io/snake-arena/" target="_blank" rel="noopener noreferrer">🎮 게임 해 보기</a><a class="act ghost" href="https://github.com/bjh966700-tech/snake-arena" target="_blank" rel="noopener noreferrer">코드 보기</a></p>
       <div class="cheer" data-work="snake">
-        <button type="button" disabled aria-label="응원하기">🏀 응원하기</button>
+        <button type="button" disabled>🏀 응원하기</button>
         <span class="count">응원 <b>–</b>개</span>
         <span class="msg" role="status"></span>
       </div>
@@ -245,7 +254,7 @@
       <p>제 작업을 한곳에 모아 보여 주는 한 페이지짜리 소개 사이트입니다. 목록의 링크를 누르면 같은 페이지 안의 작업 설명으로 이동하도록 만들었습니다.</p>
       <p class="learned"><b>배운 점</b> <code>href="#아이디"</code> 링크만으로도 페이지 안에서 원하는 위치로 이동할 수 있다는 것.</p>
       <div class="cheer" data-work="profile">
-        <button type="button" disabled aria-label="응원하기">🏀 응원하기</button>
+        <button type="button" disabled>🏀 응원하기</button>
         <span class="count">응원 <b>–</b>개</span>
         <span class="msg" role="status"></span>
       </div>
@@ -256,14 +265,14 @@
       <h3>앞으로의 계획: SQLD · ERP · 발자국</h3>
       <p class="status"><span class="ball doing"></span>준비 중</p>
       <p>경영정보학을 바탕으로 <b>ERP 직무</b>를 목표로 하고 있습니다. 기업의 데이터를 다루는 일을 하고 싶어서, 데이터베이스와 개발을 함께 공부하고 있습니다.</p>
-      <ul class="plan">
+      <ul class="plan-list">
         <li><b>📘 SQLD 자격증 준비</b> SQL로 데이터를 조회하고 다루는 능력을 다지는 중입니다. 기업의 데이터가 모이는 ERP를 이해하려면 데이터베이스가 기본이라고 생각했습니다.</li>
         <li><b>👣 IT 창업 동아리 ‘발자국’</b> 소모임에서 개발을 공부하고 있습니다. 직접 서비스를 만들어 보며 이 홈페이지처럼 배운 것을 결과물로 남기고 있습니다.</li>
         <li><b>🏢 목표: ERP 직무</b> 데이터베이스 지식과 개발 경험을 더해, 업무와 시스템을 함께 이해하는 사람이 되고 싶습니다.</li>
       </ul>
       <p class="learned"><b>다음에 이 목록에 올릴 것</b> SQLD 공부하며 정리한 내용, 발자국에서 만든 결과물</p>
       <div class="cheer" data-work="next">
-        <button type="button" disabled aria-label="응원하기">🏀 응원하기</button>
+        <button type="button" disabled>🏀 응원하기</button>
         <span class="count">응원 <b>–</b>개</span>
         <span class="msg" role="status"></span>
       </div>
@@ -298,6 +307,7 @@
       </form>
     </div>
     <ul class="gb-list" id="gb-list"><li class="gb-empty">방명록을 불러오는 중…</li></ul>
+    <button type="button" class="gb-more" id="gb-more" hidden>이전 글 더 보기</button>
   </section>
 
   <section id="contact">
@@ -308,7 +318,7 @@
   </section>
 </main>
 
-<footer>© 2026 변재엽. GitHub Pages로 공개한 페이지입니다.</footer>
+<footer>© 2026 변재엽. 코드는 GitHub에 올려 두고, Netlify로 공개한 페이지입니다.</footer>
 <script>
 (function(){
   var API='/.netlify/functions/cheer';
@@ -317,42 +327,64 @@
   function say(box,t){box.querySelector('.msg').textContent=t||'';}
   function done(id){try{return localStorage.getItem('cheered:'+id)==='1';}catch(e){return false;}}
   function mark(id){try{localStorage.setItem('cheered:'+id,'1');}catch(e){}}
+  function title(box){var h=box.closest('.work').querySelector('h3');return h?h.textContent:'';}
+  // 버튼이 3개라 스크린리더가 어느 작품 버튼인지 알 수 있게 작품 이름을 붙인다
+  function label(box,cheered){var b=box.querySelector('button');b.textContent=cheered?'🏀 응원했어요':'🏀 응원하기';b.setAttribute('aria-label',title(box)+(cheered?' 응원했어요':' 응원하기'));}
 
-  fetch(API).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(data){
-    boxes.forEach(function(box){
-      var id=box.dataset.work, btn=box.querySelector('button');
-      setCount(box,data[id]||0);
-      if(done(id)){btn.textContent='🏀 응원했어요';say(box,'');return;}
-      btn.disabled=false;
-      btn.addEventListener('click',function(){
-        btn.disabled=true;
-        fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({work:id})})
-          .then(function(r){if(!r.ok)throw 0;return r.json();})
-          .then(function(d){setCount(box,d.count);mark(id);btn.textContent='🏀 응원했어요';say(box,'고마워요!');})
-          .catch(function(){btn.disabled=false;say(box,'저장하지 못했어요. 잠시 후 다시 눌러 주세요.');});
+  boxes.forEach(function(box){
+    var id=box.dataset.work, btn=box.querySelector('button');
+    label(box,false);
+    btn.addEventListener('click',function(){
+      btn.disabled=true; say(box,'');
+      fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({work:id})})
+        .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(r.status===429){mark(id);label(box,true);throw j;}if(!r.ok)throw j;return j;});})
+        .then(function(d){setCount(box,d.count);mark(id);label(box,true);say(box,'고마워요!');})
+        .catch(function(e){if(!done(id))btn.disabled=false;say(box,(e&&e.error)||'저장하지 못했어요. 잠시 후 다시 눌러 주세요.');});
+    });
+  });
+
+  function load(){
+    boxes.forEach(function(box){say(box,'');});
+    fetch(API).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(data){
+      boxes.forEach(function(box){
+        var id=box.dataset.work;
+        setCount(box,data[id]||0);
+        if(done(id)){label(box,true);return;}
+        box.querySelector('button').disabled=false;
+      });
+    }).catch(function(){
+      boxes.forEach(function(box){
+        var m=box.querySelector('.msg'), retry=document.createElement('button');
+        m.textContent='응원 수를 불러오지 못했어요. ';
+        retry.type='button'; retry.className='gb-link'; retry.textContent='다시 불러오기';
+        retry.addEventListener('click',load); m.appendChild(retry);
       });
     });
-  }).catch(function(){
-    boxes.forEach(function(box){say(box,'응원 서버에 연결되지 않았어요 (Netlify 배포 후 동작합니다).');});
-  });
+  }
+  load();
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script>
 (function(){
   var API='/.netlify/functions/guestbook';
-  var OWNER_GITHUB_ID='321423967'; // 삭제 버튼 표시용 (실제 권한 검사는 서버에서 함)
   var list=document.getElementById('gb-list'), form=document.getElementById('gb-form'), out=document.getElementById('gb-out'), gbIn=document.getElementById('gb-in');
-  var status=document.getElementById('gb-status'), btn=form.querySelector('button[type=submit]');
-  var sb=null, session=null, isOwner=false, myId=null, items=[];
+  var status=document.getElementById('gb-status'), btn=form.querySelector('button[type=submit]'), more=document.getElementById('gb-more');
+  var sb=null, session=null, items=[], hasMore=false, loadedFor;
   try{ sb=window.supabase.createClient('https://nkngepxwilvgcobuthjy.supabase.co','sb_publishable_JfUcCrmNwvuEAmWzZjJu1g_5IPCPRDJ'); }catch(e){}
 
-  function fmt(iso){var d=new Date(iso);return d.toLocaleDateString('ko-KR',{month:'long',day:'numeric'})+' '+d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});}
+  function fmt(iso){
+    var d=new Date(iso), o={month:'long',day:'numeric'};
+    if(d.getFullYear()!==new Date().getFullYear()) o.year='numeric'; // 올해 글이 아니면 연도도 보여 준다
+    return d.toLocaleDateString('ko-KR',o)+' '+d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+  }
   function gh(user){return ((user&&user.identities)||[]).find(function(i){return i.provider==='github';});}
   function authHeaders(){var h={'Content-Type':'application/json'};if(session)h.Authorization='Bearer '+session.access_token;return h;}
+  function readJson(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw j;return j;});}
 
   function render(){
     list.innerHTML='';
+    more.hidden=!hasMore;
     if(!items.length){var e=document.createElement('li');e.className='gb-empty';e.textContent='아직 남긴 글이 없어요. 첫 글을 남겨 주세요!';list.appendChild(e);return;}
     items.forEach(function(it){
       var li=document.createElement('li'), head=document.createElement('div'), n=document.createElement('span'), d=document.createElement('span'), t=document.createElement('p');
@@ -360,38 +392,55 @@
       if(it.avatar_url){var im=document.createElement('img');im.className='gb-avatar';im.alt='';im.src=it.avatar_url;head.appendChild(im);}
       n.textContent=it.name; d.textContent=fmt(it.created_at); t.textContent=it.message;
       head.appendChild(n);
-      if(!it.user_id){var g=document.createElement('span');g.className='gb-guest';g.textContent='손님';head.appendChild(g);}
+      if(it.is_guest){var g=document.createElement('span');g.className='gb-guest';g.textContent='손님';head.appendChild(g);}
       head.appendChild(d);
-      if(session && (isOwner || (it.user_id && it.user_id===myId))){
+      if(it.can_delete){ // 삭제 가능 여부는 서버가 판단해서 알려 준다
         var del=document.createElement('button'); del.type='button'; del.className='gb-del'; del.textContent='삭제';
+        del.setAttribute('aria-label',it.name+' 님의 글 삭제');
         del.addEventListener('click',function(){ remove(it.id, del); });
         head.appendChild(del);
       }
       li.appendChild(head); li.appendChild(t); list.appendChild(li);
     });
   }
-  function load(){
-    return fetch(API,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();})
-      .then(function(d){items=d;render();})
-      .catch(function(){list.innerHTML='<li class="gb-empty">방명록 서버에 연결되지 않았어요 (Netlify 배포 후 동작합니다).</li>';});
+  function showLoadError(){
+    list.innerHTML=''; more.hidden=true;
+    var li=document.createElement('li'), r=document.createElement('button');
+    li.className='gb-empty'; li.textContent='방명록을 불러오지 못했어요. ';
+    r.type='button'; r.className='gb-link'; r.textContent='다시 불러오기'; r.addEventListener('click',function(){loadedFor=undefined;load();});
+    li.appendChild(r); list.appendChild(li);
   }
+  function load(){
+    loadedFor=session&&session.user?session.user.id:null;
+    return fetch(API,{cache:'no-store',headers:authHeaders()}).then(readJson)
+      .then(function(d){items=d.items||[];hasMore=!!d.has_more;render();})
+      .catch(showLoadError);
+  }
+  more.addEventListener('click',function(){
+    if(!items.length) return;
+    more.disabled=true; more.textContent='불러오는 중…';
+    fetch(API+'?before='+items[items.length-1].id,{cache:'no-store',headers:authHeaders()}).then(readJson)
+      .then(function(d){items=items.concat(d.items||[]);hasMore=!!d.has_more;render();})
+      .catch(function(){alert('이전 글을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.');})
+      .then(function(){more.disabled=false;more.textContent='이전 글 더 보기';});
+  });
   function remove(id, el){
     if(!confirm('이 글을 삭제할까요? 되돌릴 수 없어요.')) return;
     el.disabled=true;
-    fetch(API+'?id='+id,{method:'DELETE',headers:authHeaders()})
-      .then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j;});})
-      .then(function(){ items=items.filter(function(x){return x.id!==id;}); render(); }).catch(function(e){alert((e&&e.error)||'삭제하지 못했어요.');el.disabled=false;});
+    fetch(API+'?id='+id,{method:'DELETE',headers:authHeaders()}).then(readJson)
+      .then(function(){ items=items.filter(function(x){return x.id!==id;}); render(); })
+      .catch(function(e){alert((e&&e.error)||'삭제하지 못했어요.');el.disabled=false;});
   }
   function applySession(s){
-    session=s; var g=s&&gh(s.user); myId=s&&s.user?s.user.id:null;
-    isOwner=!!(g&&String(g.provider_id||(g.identity_data||{}).provider_id||(g.identity_data||{}).sub||g.id)===OWNER_GITHUB_ID);
+    session=s; var g=s&&gh(s.user);
     if(g){
       var d=g.identity_data||{};
       document.getElementById('gb-me').textContent=d.user_name||d.preferred_username||'GitHub 사용자';
       var av=document.getElementById('gb-me-avatar'); if(d.avatar_url){av.src=d.avatar_url;av.hidden=false;}else{av.hidden=true;}
       out.hidden=true; gbIn.hidden=false;
     } else { out.hidden=false; gbIn.hidden=true; }
-    render();
+    // 로그인한 사람이 바뀌면 "삭제" 버튼이 달라지므로 목록을 다시 받는다
+    if((s&&s.user?s.user.id:null)!==loadedFor) load();
   }
 
   // 로그인은 작은 팝업 창에서 진행하고, 이 페이지는 그대로 둔 채 결과만 받아온다 (SPA 방식)
@@ -412,47 +461,59 @@
     if(ev.origin!==location.origin||ev.data!=='gb-login-done'||!sb) return;
     sb.auth.getSession().then(function(r){ applySession(r.data.session); document.getElementById('guestbook').scrollIntoView({behavior:'smooth'}); document.getElementById('gb-text').focus(); });
   });
-  document.getElementById('gb-logout').addEventListener('click',function(){ if(sb) sb.auth.signOut(); });
+  document.getElementById('gb-logout').addEventListener('click',function(){ status.textContent=''; if(sb) sb.auth.signOut(); });
 
   function clearForm(){ form.reset(); status.textContent=''; }
   clearForm();
   window.addEventListener('pageshow',function(e){ if(e.persisted) clearForm(); });
   form.addEventListener('submit',function(ev){
     ev.preventDefault();
-    var message=form.message.value.trim(), data={message:message}, headers={'Content-Type':'application/json'};
-    if(session){ headers.Authorization='Bearer '+session.access_token; }
-    else {
+    var message=form.message.value.trim(), data={message:message};
+    if(!session){
       data.name=form.name.value.trim(); data.gb_trap=form.gb_trap.value;
       if(!data.name){status.textContent='손님으로 쓰려면 이름을 적어 주세요. (또는 GitHub로 로그인)';form.name.focus();return;}
     }
     if(!message){status.textContent='남길 말을 적어 주세요.';return;}
     btn.disabled=true; status.textContent='저장하는 중…';
-    fetch(API,{method:'POST',headers:headers,body:JSON.stringify(data)})
-      .then(function(r){return r.json().then(function(j){if(!r.ok)throw j;return j;});})
+    fetch(API,{method:'POST',headers:authHeaders(),body:JSON.stringify(data)}).then(readJson)
       .then(function(row){ if(!row||!row.id) throw {error:'글이 저장되지 않았어요. 새로고침한 뒤 다시 남겨 주세요.'};
-        form.message.value=''; if(!session) form.name.value='';status.textContent=session?'남겨 주셔서 고마워요!':'남겨 주셔서 고마워요! (손님 글은 삭제할 수 없어요)';if(row&&row.id){items.unshift(row);render();}})
+        form.message.value=''; if(!session) form.name.value='';
+        status.textContent=session?'남겨 주셔서 고마워요!':'남겨 주셔서 고마워요! (손님 글은 삭제할 수 없어요)';
+        items.unshift(row); render(); })
       .catch(function(e){status.textContent=(e&&e.error)||'저장하지 못했어요. 잠시 후 다시 시도해 주세요.';})
       .then(function(){btn.disabled=false;});
   });
 
   if(sb){
     if(IS_POPUP){ // 이 창이 로그인 팝업이면: 로그인 완료를 원래 창에 알리고 닫힌다
-      document.body.innerHTML='<p style="font-family:sans-serif;text-align:center;margin-top:30vh">로그인 중…</p>';
+      var box=document.createElement('div');
+      box.style.cssText='font-family:sans-serif;text-align:center;margin-top:30vh;padding:0 20px';
+      box.textContent='로그인 중…';
+      document.body.innerHTML=''; document.body.appendChild(box);
+      var stuck=function(msg){ // 취소했거나 오래 걸리면 멈춰 있지 않고 닫을 수 있게 한다
+        box.textContent=msg+' ';
+        var c=document.createElement('button'); c.type='button'; c.textContent='이 창 닫기';
+        c.addEventListener('click',function(){ window.close(); }); box.appendChild(c);
+      };
+      if(/error=/.test(location.search+location.hash)) stuck('로그인이 취소됐거나 실패했어요.');
+      else setTimeout(function(){ if(!session) stuck('로그인이 끝나지 않았어요. 창을 닫고 다시 시도해 주세요.'); },15000);
       sb.auth.onAuthStateChange(function(_e,s){
         if(!s) return;
+        session=s;
         if(window.opener&&!window.opener.closed){ window.opener.postMessage('gb-login-done',location.origin); window.close(); }
         else { location.replace(location.origin+'/#guestbook'); }
       });
       return;
     }
-    sb.auth.getSession().then(function(r){applySession(r.data.session);});
+    sb.auth.getSession().then(function(r){applySession(r.data.session);}, function(){applySession(null);});
     sb.auth.onAuthStateChange(function(_e,s){
       applySession(s);
       var back=false; try{back=sessionStorage.getItem('gb-return')==='1';}catch(e){}
       if(s&&back){try{sessionStorage.removeItem('gb-return');}catch(e){} document.getElementById('guestbook').scrollIntoView();}
     });
+  } else {
+    load();
   }
-  load();
 })();
 </script>
 </body>

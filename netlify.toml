@@ -1,3 +1,31 @@
 [build]
   publish = "."
   functions = "netlify/functions"
+
+# 사이트 파일이 아닌 것(DB 설정, 함수 소스)은 주소로 열리지 않게 막는다
+[[redirects]]
+  from = "/supabase.sql"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404"
+  status = 404
+  force = true
+
+# 기본 보안 헤더
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
